@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b9a">
+<title>Our Little Universe</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#54204b;--pink:#ff5d9e;--yellow:#ffe66d;--blue:#70d6ff;--mint:#b8f2e6}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#ff8fab 0%,#ffc6a8 28%,#ffe66d 55%,#a0e7e5 78%,#bdb2ff 100%);background-attachment:fixed;display:grid;place-items:center;padding:20px;overflow-x:hidden}
+main{width:min(100%,490px);position:relative;z-index:2}
+.card{border:3px solid #fff;border-radius:30px;background:rgba(255,255,255,.86);box-shadow:0 18px 0 rgba(155,62,112,.13),0 28px 65px rgba(104,45,91,.22);padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.hidden{display:none!important}
+.small{font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e34386}
+h1{font-weight:900;font-size:clamp(34px,8vw,47px);line-height:1.05;margin:13px 0;color:#7b2d69}
+p{font-size:16px;line-height:1.65;color:#714568}
+input{width:100%;margin:18px 0 12px;padding:16px;border-radius:16px;border:2px solid #ffabd0;background:#fff8fc;color:#54204b;text-align:center;font-size:18px;outline:none}
+button{border:0;border-radius:18px;padding:16px 18px;background:linear-gradient(100deg,#ff5d9e,#ff9f68);color:white;font-weight:900;font-size:16px;cursor:pointer;width:100%;margin-top:12px;box-shadow:0 6px 0 #d94883}
+button:active{transform:translateY(3px);box-shadow:0 3px 0 #d94883}
+.error{min-height:20px;color:#d12d6e;font-size:13px}
+.symbol{font-size:55px;margin:6px 0 12px}
+.screen{animation:pop .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.burst{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.burst span{position:absolute;top:-12vh;width:10px;height:24px;border-radius:4px;animation:rain linear infinite}
+.burst span:nth-child(1){left:4%;background:#ff3d81;animation-duration:6s}
+.burst span:nth-child(2){left:15%;background:#ffd93d;animation-duration:8s;animation-delay:-3s}
+.burst span:nth-child(3){left:27%;background:#38c9d6;animation-duration:7s;animation-delay:-5s}
+.burst span:nth-child(4){left:39%;background:#9b5de5;animation-duration:9s;animation-delay:-2s}
+.burst span:nth-child(5){left:51%;background:#ff7b54;animation-duration:6.5s;animation-delay:-4s}
+.burst span:nth-child(6){left:64%;background:#06d6a0;animation-duration:8.5s;animation-delay:-1s}
+.burst span:nth-child(7){left:77%;background:#ff3d81;animation-duration:7.5s;animation-delay:-6s}
+.burst span:nth-child(8){left:90%;background:#ffd93d;animation-duration:6.8s;animation-delay:-2s}
+@keyframes rain{to{transform:translateY(125vh) rotate(720deg)}}
+.float{position:fixed;font-size:26px;pointer-events:none;animation:bob 3.8s ease-in-out infinite;z-index:1}
+.f1{top:8%;left:5%}.f2{top:14%;right:6%;animation-delay:-1s}.f3{bottom:12%;left:6%;animation-delay:-2s}.f4{bottom:9%;right:7%;animation-delay:-.5s}.f5{top:48%;left:2%;animation-delay:-1.5s}.f6{top:53%;right:2%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-15px) rotate(15deg)}}
+.birthday{background:rgba(255,255,255,.9)}
+.birthday h1{color:#ef438a;text-shadow:2px 3px 0 #ffe1ee}
+.cake-wrap{margin:23px auto 12px;width:230px;height:190px;position:relative;display:flex;justify-content:center;align-items:flex-end}
+.cake{position:relative;width:180px;height:104px;border-radius:16px 16px 23px 23px;background:linear-gradient(#fff0f5 0 20%,#ff8db7 20% 31%,#ffc66d 31% 100%);box-shadow:0 12px 0 #e978a5,0 20px 25px #a83c6b33}
+.cake:before{content:"";position:absolute;top:-13px;left:0;width:100%;height:28px;border-radius:50%;background:#fff8fa;box-shadow:inset 0 -5px #ffb6d0}
+.cake:after{content:"";position:absolute;top:3px;left:24px;width:15px;height:24px;border-radius:0 0 12px 12px;background:#fff8fa;box-shadow:45px 0 #fff8fa,90px 0 #fff8fa,120px 0 #fff8fa}
+.cake-number{position:absolute;z-index:3;top:50px;left:0;right:0;color:#a52f70;font:bold 34px Arial,sans-serif}
+.candle{position:absolute;z-index:4;top:15px;width:9px;height:34px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 5px,#ff5d9e 5px 10px)}
+.candle:before{content:"";position:absolute;width:12px;height:16px;background:#ffd93d;border-radius:50% 50% 50% 0;transform:rotate(-45deg);top:-18px;left:-2px;filter:drop-shadow(0 0 8px #ffb700);animation:flicker .7s infinite alternate}
+.c1{left:76px}.c2{left:107px}
+@keyframes flicker{to{transform:rotate(-35deg) scale(.85);opacity:.8}}
+.bigline{font-size:19px;font-weight:900;color:#d93680}
+.heartline{font-size:25px;letter-spacing:5px}
+
+/* The letter page has its own night-sky world. The original screens remain untouched. */
+body.night-mode{
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(18,91,139,.72) 0%,rgba(5,35,75,.45) 34%,transparent 66%),
+    linear-gradient(180deg,#020817 0%,#061a3b 42%,#082b55 78%,#0a4168 100%);
+  background-attachment:fixed;
+  color:#eef7ff;
+}
+body.night-mode main{width:min(100%,760px);z-index:3}
+body.night-mode .burst,
+body.night-mode .float{display:none}
+#nightSky{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+body.night-mode #nightSky{display:block}
+.night-moon{
+  position:absolute;top:8%;right:12%;width:34px;height:34px;border-radius:50%;
+  background:#f1f5ff;box-shadow:0 0 18px 5px rgba(210,232,255,.24),0 0 48px rgba(177,216,255,.18);
+}
+.night-moon:after{
+  content:"";position:absolute;top:-5px;left:11px;width:34px;height:34px;border-radius:50%;
+  background:#061a3b;
+}
+.night-stars{position:absolute;inset:0}
+.night-star{
+  position:absolute;width:2px;height:2px;border-radius:50%;background:#eaf7ff;
+  box-shadow:0 0 5px 1px rgba(178,225,255,.72);
+  animation:starGlow var(--glow,9s) ease-in-out infinite,starDrift var(--drift,38s) ease-in-out infinite alternate;
+  animation-delay:var(--delay,0s);
+}
+.night-star.bright{width:3px;height:3px;background:#bdeeff;box-shadow:0 0 8px 2px rgba(111,211,255,.8),0 0 19px rgba(111,211,255,.42)}
+@keyframes starGlow{0%,100%{opacity:.38;transform:scale(.78)}50%{opacity:1;transform:scale(1.28)}}
+@keyframes starDrift{from{translate:0 0}to{translate:8px -5px}}
+.night-clouds{
+  position:absolute;left:-10%;right:-10%;bottom:9%;height:28%;
+  opacity:.24;filter:blur(18px);
+  background:
+    radial-gradient(ellipse at 14% 55%,#2676a0 0 8%,transparent 29%),
+    radial-gradient(ellipse at 42% 76%,#1c648d 0 9%,transparent 30%),
+    radial-gradient(ellipse at 77% 48%,#267da3 0 10%,transparent 31%),
+    radial-gradient(ellipse at 96% 68%,#2c7195 0 8%,transparent 26%);
+  animation:cloudDrift 65s ease-in-out infinite alternate;
+}
+@keyframes cloudDrift{from{transform:translateX(-2%)}to{transform:translateX(3%)}}
+.night-horizon{
+  position:absolute;left:0;right:0;bottom:0;height:13%;
+  background:linear-gradient(180deg,transparent,rgba(2,15,29,.35) 45%,rgba(1,10,22,.9));
+}
+#next.night-letter{
+  width:min(100%,760px);padding:clamp(22px,5vw,48px);
+  border:1px solid rgba(186,224,255,.22);border-radius:28px;
+  background:linear-gradient(145deg,rgba(5,24,53,.68),rgba(8,43,76,.52));
+  box-shadow:0 20px 70px rgba(0,0,0,.28),inset 0 0 35px rgba(111,190,255,.06);
+  backdrop-filter:blur(7px);
+  color:#edf7ff;
+}
+#next.night-letter .small{color:#9bdcff}
+#next.night-letter h1{
+  color:#f0f7ff;text-shadow:0 0 22px rgba(142,208,255,.32);
+  font-size:clamp(31px,7vw,48px);
+}
+#next.night-letter p{color:#d5e8f8;max-width:570px;margin:18px auto;line-height:1.9}
+#next.night-letter .symbol{filter:drop-shadow(0 0 16px rgba(151,214,255,.5))}
+.night-divider{width:90px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,#a7dfff,transparent)}
+.night-signature{font-size:13px!important;letter-spacing:3px;text-transform:uppercase;color:#9bc9e8!important}
+@media(prefers-reduced-motion:reduce){
+  .night-star,.night-clouds{animation:none!important}
+}
+
+
+/* Gentle ambient motion for the letter page only */
+body.night-mode .night-moon{
+  animation:moonBreath 18s ease-in-out infinite alternate;
+}
+@keyframes moonBreath{
+  from{transform:translateY(0);filter:brightness(.96);box-shadow:0 0 18px 5px rgba(210,232,255,.20),0 0 42px rgba(177,216,255,.14)}
+  to{transform:translateY(5px);filter:brightness(1.08);box-shadow:0 0 24px 7px rgba(210,232,255,.30),0 0 58px rgba(177,216,255,.22)}
+}
+.night-star{
+  will-change:opacity,transform;
+  animation:
+    starGlow var(--glow,12s) ease-in-out infinite,
+    starDrift var(--drift,48s) ease-in-out infinite alternate;
+  animation-delay:var(--delay,0s);
+}
+@keyframes starGlow{
+  0%,100%{opacity:.25;scale:.82}
+  45%{opacity:.72;scale:1}
+  58%{opacity:1;scale:1.24}
+}
+@keyframes starDrift{
+  from{translate:0 0}
+  to{translate:var(--move-x,6px) var(--move-y,-4px)}
+}
+#next.night-letter{
+  animation:letterArrive 2.2s cubic-bezier(.2,.75,.25,1) both,letterFloat 19s ease-in-out 2.2s infinite;
+}
+@keyframes letterArrive{
+  from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes letterFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+#next.night-letter .symbol,
+#next.night-letter .small,
+#next.night-letter h1,
+#next.night-letter .night-divider,
+#next.night-letter p{
+  animation:softReveal 1.8s ease both;
+}
+#next.night-letter .small{animation-delay:.18s}
+#next.night-letter h1{animation-delay:.35s}
+#next.night-letter .night-divider{animation-delay:.55s}
+#next.night-letter p:nth-of-type(1){animation-delay:.72s}
+#next.night-letter p:nth-of-type(2){animation-delay:.95s}
+#next.night-letter p:nth-of-type(3){animation-delay:1.2s}
+@keyframes softReveal{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.night-mode .night-moon,#next.night-letter,#next.night-letter *{
+    animation:none!important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="burst" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="float f1">💖</div><div class="float f2">✨</div><div class="float f3">🎀</div><div class="float f4">💗</div><div class="float f5">⭐</div><div class="float f6">🦋</div>
+
+<div id="nightSky" aria-hidden="true">
+ <div class="night-moon"></div>
+ <div class="night-stars" id="nightStars"></div>
+ <div class="night-clouds"></div>
+ <div class="night-horizon"></div>
+</div>
+<main>
+<section class="card screen" id="login">
+ <div class="symbol">🌈💫</div><div class="small">A little surprise made with love</div>
+ <h1>Our Little Universe</h1>
+ <p>Okay, birthday girl… this tiny universe has been waiting for you! 🥹💗<br>Enter your secret key to come in.</p>
+ <form id="form"><input id="password" type="password" inputmode="numeric" placeholder="Your secret key..." aria-label="Password" autocomplete="off"><button type="submit">Open your surprise! 💝</button><div class="error" id="error" aria-live="polite"></div></form>
+</section>
+<section class="card screen hidden" id="welcome">
+ <div class="symbol">🌙💞</div><div class="small">A whole universe, just for you</div>
+ <h1>INSHAL!!! 🥹💗</h1>
+ <p>Welcome to your little universe! I made this tiny place with you in my heart, and every little thing here is meant to remind you how special you are to me. 🫶✨</p>
+ <button id="enter">LET THE CELEBRATION BEGIN! 🎉</button>
+</section>
+<section class="card birthday screen hidden" id="birthday">
+ <div class="small">THE DAY MY FAVORITE GIRL WAS BORN 💗</div>
+ <h1>HAPPY 17TH BIRTHDAY, INSHAL!!! 🎉</h1>
+ <p class="bigline">MY SOUL TURNED 17 TODAY TOO. 🥹💞</p>
+ <div class="cake-wrap" role="img" aria-label="Birthday cake with number 17 and candles"><div class="candle c1"></div><div class="candle c2"></div><div class="cake"><div class="cake-number">17</div></div></div>
+ <p>You deserve a day as beautiful, bright, and full of magic as the happiness you bring into my world. I wish I could put all my love into this cake and let you feel it with every candle. 🎂💖</p>
+ <div class="heartline">💗 ✨ 🎀 ✨ 💗</div>
+ <button id="continue">THERE'S MORE, MY LOVE… 💌</button>
+</section>
+<section class="card screen hidden night-letter" id="next">
+ <div class="symbol">🌙</div><div class="small">A LITTLE LETTER UNDER THE STARS</div>
+ <h1>A Letter From My Heart</h1>
+ <div class="night-divider"></div>
+ <p>And this is only the beginning…</p>
+ <p>There's so much more I want to tell you. Every next page holds a little piece of what words sometimes cannot explain. 💗</p>
+ <div class="night-divider"></div>
+ <p class="night-signature">Written beneath a thousand little stars ✨</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('form').addEventListener('submit',e=>{e.preventDefault();if($('password').value==='201011'){$('login').classList.add('hidden');$('welcome').classList.remove('hidden')}else{$('error').textContent='Not quite, birthday girl. Try your special key again! 💗'}});
+$('enter').addEventListener('click',()=>{$('welcome').classList.add('hidden');$('birthday').classList.remove('hidden')});
+function enterLetterNight(){
+ $('birthday').classList.add('hidden');
+ document.body.classList.add('night-mode');
+ $('next').classList.remove('hidden');
+ createNightStars();
+}
+function createNightStars(){
+ const layer=$('nightStars');
+ if(layer.dataset.ready)return;
+ layer.dataset.ready='1';
+ for(let i=0;i<115;i++){
+  const star=document.createElement('i');
+  star.className='night-star'+(i%13===0?' bright':'');
+  star.style.left=(Math.random()*100)+'%';
+  star.style.top=(Math.random()*82)+'%';
+  star.style.setProperty('--glow',(7+Math.random()*13)+'s');
+  star.style.setProperty('--drift',(42+Math.random()*46)+'s');
+  star.style.setProperty('--delay',(-Math.random()*22)+'s');
+  star.style.setProperty('--move-x',((Math.random()*14)-7)+'px');
+  star.style.setProperty('--move-y',((Math.random()*10)-5)+'px');
+  layer.appendChild(star);
+ }
+}
+$('continue').addEventListener('click',enterLetterNight);
+</script>
+</body>
+</html>
